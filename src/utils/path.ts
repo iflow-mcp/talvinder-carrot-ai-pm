@@ -20,7 +20,7 @@ export function getProjectRoot(): string {
       // Validate that the path exists and is a directory
       const stats = fs.statSync(resolvedPath);
       if (stats.isDirectory()) {
-        console.error(`[CarrotMCP] Using project root from CARROT_PROJECT_ROOT: ${resolvedPath}`);
+        console.info(`[CarrotMCP] Using project root from CARROT_PROJECT_ROOT: ${resolvedPath}`);
         return resolvedPath;
       } else {
         console.error(`[CarrotMCP Error] CARROT_PROJECT_ROOT path is not a directory: ${resolvedPath}`);
@@ -42,7 +42,7 @@ export function getProjectRoot(): string {
       try {
         const stats = fs.statSync(resolvedPath);
         if (stats.isDirectory()) {
-          console.error(`[CarrotMCP] Using project root from CLI argument: ${resolvedPath}`);
+          console.info(`[CarrotMCP] Using project root from CLI argument: ${resolvedPath}`);
           return resolvedPath;
         } else {
           console.error(`[CarrotMCP Error] CLI --project-root path is not a directory: ${resolvedPath}`);
@@ -59,7 +59,7 @@ export function getProjectRoot(): string {
       try {
         const stats = fs.statSync(resolvedPath);
         if (stats.isDirectory()) {
-          console.error(`[CarrotMCP] Using project root from CLI argument: ${resolvedPath}`);
+          console.info(`[CarrotMCP] Using project root from CLI argument: ${resolvedPath}`);
           return resolvedPath;
         } else {
           console.error(`[CarrotMCP Error] CLI --project-root path is not a directory: ${resolvedPath}`);
@@ -114,4 +114,4 @@ export function fileExists(filePath: string): boolean {
   } catch (error) {
     return false;
   }
-} 
+}
